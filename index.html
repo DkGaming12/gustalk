@@ -53,7 +53,18 @@ textarea:focus,input:focus,select:focus{outline:2px solid rgba(14,122,61,.35);bo
 .nav button{background:none;border:0;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px}
 .nav button.on{color:var(--grn);font-weight:700}
 .nav svg{width:23px;height:23px}
-.nav button.fab{width:50px;height:50px;border-radius:50%;background:var(--grn);color:#fff;font-size:27px;border:3px solid var(--bg);box-shadow:0 4px 14px rgba(14,122,61,.45);margin-top:-20px;padding:0;line-height:1}
+.nav button.fab{width:46px;height:46px;border-radius:50%;background:var(--grn);color:#fff;font-size:25px;border:0;box-shadow:0 2px 8px rgba(14,122,61,.35);margin-top:-12px;padding:0;line-height:1}
+.icwrap{position:relative;display:flex}
+.bdg{position:absolute;top:-5px;right:-9px;background:#e0245e;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px;line-height:1.5}
+.bub{max-width:78%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.bub.me{background:var(--grn);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.bub.th{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bubrow{display:flex;margin-bottom:8px}
+.bubtime{font-size:11px;color:var(--mut);margin:0 4px 10px}
+.dmbar{position:sticky;bottom:74px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;display:flex;gap:8px;align-items:center}
+.dmbar input{border:0;flex:1;padding:8px 10px}
+.dmbar input:focus{outline:none}
+.unread{background:#e0245e;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
 .err{background:var(--errbg);border:1px solid var(--errline);color:var(--errtx);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .okb{background:var(--okbg);border:1px solid var(--okline);color:var(--oktx);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .mut{color:var(--mut);font-size:13.5px}
@@ -109,8 +120,10 @@ return `<div class="nav"><div class="navin">
 <button class="${act==="feed"?"on":""}" onclick="go('#/')">${ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>')}Beranda</button>
 <button class="${act==="cari"?"on":""}" onclick="go('#/cari')">${ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}Cari</button>
 <button class="fab" onclick="openCompose()">+</button>
+<button class="${act==="pesan"?"on":""}" onclick="go('#/pesan')"><span class="icwrap">${ic('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>')}<span class="bdg hidden" id="dmBdg"></span></span>Pesan</button>
 <button class="${act==="profil"?"on":""}" onclick="go('#/u/${ME.username}')">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/>')}Profil</button>
 </div></div>`}
+async function refreshBadge(){try{const j=await api("dm/unread");const b=document.querySelector("#dmBdg");if(b){b.textContent=j.unread;b.classList.toggle("hidden",!j.unread)}}catch(e){}}
 function go(h){location.hash=h}
 function postCard(p){return `<div class="card"><div class="post">${av(p.user)}
 <div class="pmain"><div class="phead"><a class="pname" href="#/u/${p.user.username}">${esc(p.user.nama)}</a><span class="puser">@${esc(p.user.username)}</span><span class="ptime">${ago(p.ts)}</span></div>
@@ -186,7 +199,7 @@ ${mine?"":`<button class="btn sm ${u.diikuti?"ghost":""}" style="margin-left:aut
 <p style="margin:10px 0 4px">${esc(u.bio||"")}</p>
 <p class="mut" style="margin:2px 0">${esc(u.fakultas||"")} · ${esc(u.prodi||"")}</p>
 <div style="display:flex;gap:20px;margin-top:10px;font-size:14px"><span><b>${u.npost}</b> postingan</span><span><b>${u.ikut}</b> pengikut</span><span><b>${u.mengikuti}</b> mengikuti</span></div>
-${mine?`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" onclick="go('#/pengaturan')">Edit profil</button><button class="btn ghost sm" onclick="go('#/pengaturan')">⚙ Pengaturan</button><button class="btn ghost sm" onclick="keluar()">Keluar</button></div>`:""}
+${mine?`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" onclick="go('#/pengaturan')">Edit profil</button><button class="btn ghost sm" onclick="go('#/pengaturan')">⚙ Pengaturan</button><button class="btn ghost sm" onclick="keluar()">Keluar</button></div>`:`<div style="margin-top:12px"><button class="btn sm" onclick="go('#/dm/${u.username}')">✉ Kirim pesan</button></div>`}
 </div><h4 style="margin:14px 2px 10px">Postingan</h4>`+(j.posts.length?j.posts.map(postCard).join(""):'<div class="card center mut">Belum ada postingan.</div>')}
 catch(e){$("#pd").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 async function toggleFollow(un,btn){try{const j=await post("follow",{username:un});btn.textContent=j.mengikuti?"Mengikuti":"Ikuti";btn.classList.toggle("ghost",j.mengikuti)}catch(e){toast(e.message)}}
@@ -245,12 +258,41 @@ try{await post("password",{lama:$("#p_lama").value,baru:b});$("#perr").innerHTML
 function hapusAkun(){sheet(`<h3 style="margin:2px 0 8px">Hapus akun permanen?</h3><p class="mut">Profil, postingan, komentar, dan like kamu akan hilang selamanya. Masukkan password untuk konfirmasi.</p><div id="herr"></div><label>Password kamu</label><input id="h_pw" type="password" autocomplete="current-password"><div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" style="flex:1" onclick="closeSheet()">Batal</button><button class="btn danger" style="flex:1" onclick="doHapusAkun()">Hapus permanen</button></div>`);$("#h_pw").focus()}
 async function doHapusAkun(){try{await post("hapus-akun",{password:$("#h_pw").value});closeSheet();ME=null;go("#/masuk");route();toast("Akun berhasil dihapus")}catch(e){$("#herr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 
+/* ---------- DM / inbox ---------- */
+let dmTimer=null;
+async function viewInbox(){app.innerHTML=topbar()+`<div class="wrap"><h2 style="margin:2px 0 12px">Pesan</h2><div id="ilist"><p class="mut center">Memuat…</p></div>
+<p class="mut center" style="margin-top:14px">Mau chat teman? Buka profilnya lalu tap "Kirim pesan", atau cari dulu lewat menu Cari.</p></div>`+navbar("pesan");
+try{const j=await api("dm");
+$("#ilist").innerHTML=j.chats.length?j.chats.map(c=>`<div class="card" style="cursor:pointer" onclick="go('#/dm/${c.user.username}')"><div class="prow">${av(c.user)}<div style="flex:1;min-width:0">
+<div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(c.user.nama)}</b><span class="mut" style="font-size:12px">${ago(c.ts)}</span></div>
+<div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.dariku?"Kamu: ":""}${esc(c.last)}</div></div>
+${c.unread?`<span class="unread">${c.unread}</span>`:""}</div></div>`).join(""):'<div class="card center mut">Belum ada percakapan.</div>';
+refreshBadge()}catch(e){$("#ilist").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+
+async function viewDm(un,keep){app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/pesan">← Semua pesan</a></p>
+<div class="card"><div class="prow">${av({nama:"?",username:un,foto:"",warna:""})}<div><a class="pname" href="#/u/${un}" id="dmName">@${esc(un)}</a><div class="mut" id="dmSub"></div></div></div></div>
+<div id="dmsgs"><p class="mut center">Memuat…</p></div>
+<div class="dmbar"><input id="dmin" placeholder="Tulis pesan…" maxlength="1000" onkeydown="if(event.key==='Enter')kirimDm('${un}')"><button class="btn sm" onclick="kirimDm('${un}')">Kirim</button></div>
+</div>`+navbar("pesan");
+const load=async()=>{try{const j=await api("dm/"+un);
+$("#dmName").textContent=j.user.nama;$("#dmSub").textContent="@"+j.user.username+" · "+(j.user.prodi||j.user.fakultas||"");
+const box=$("#dmsgs");if(!box)return;
+box.innerHTML=j.messages.length?j.messages.map(m=>`<div class="bubrow"><div class="bub ${m.dariku?"me":"th"}">${esc(m.teks)}</div></div><div class="bubtime" style="text-align:${m.dariku?"right":"left"}">${ago(m.ts)}</div>`).join(""):'<p class="mut center">Belum ada pesan. Sapa duluan!</p>';
+if(!keep)window.scrollTo(0,document.body.scrollHeight);refreshBadge()}catch(e){$("#dmsgs").innerHTML=`<div class="err">${esc(e.message)}</div>`}};
+await load();
+clearInterval(dmTimer);dmTimer=setInterval(()=>{if(location.hash==="#/dm/"+un)load(true)},10000);
+const inp=$("#dmin");if(inp&&!keep)inp.focus()}
+async function kirimDm(un){const t=$("#dmin").value.trim();if(!t)return;try{await post("dm",{username:un,teks:t});$("#dmin").value="";viewDm(un)}catch(e){toast(e.message)}}
+
 async function boot(){try{const j=await api("saya");ME=j.user}catch(e){ME=null}}
-async function route(){applyTheme();if(!ME){const h=location.hash;viewAuth(h==="#/daftar"?"daftar":"masuk");return}
+async function route(){applyTheme();clearInterval(dmTimer);if(!ME){const h=location.hash;viewAuth(h==="#/daftar"?"daftar":"masuk");return}
+setTimeout(refreshBadge,60);
 const h=location.hash||"#/";
 if(h==="#/"||h==="#/masuk"||h==="#/daftar")return viewFeed();
 if(h.startsWith("#/post/"))return viewPost(h.slice(7));
 if(h==="#/cari")return viewCari();
+if(h==="#/pesan")return viewInbox();
+if(h.startsWith("#/dm/"))return viewDm(h.slice(5));
 if(h==="#/pengaturan")return viewSettings();
 if(h.startsWith("#/u/"))return viewUser(h.slice(4));
 viewFeed()}

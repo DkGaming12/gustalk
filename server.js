@@ -39,6 +39,9 @@ function init() {
       followee_id INTEGER NOT NULL, PRIMARY KEY(follower_id, followee_id))`;
     await s`ALTER TABLE users ADD COLUMN IF NOT EXISTS warna TEXT DEFAULT ''`;
     await s`ALTER TABLE users ADD COLUMN IF NOT EXISTS foto TEXT DEFAULT ''`;
+    await s`CREATE TABLE IF NOT EXISTS messages(id SERIAL PRIMARY KEY,
+      from_id INTEGER NOT NULL, to_id INTEGER NOT NULL, teks TEXT NOT NULL,
+      created_at BIGINT NOT NULL, read_at BIGINT DEFAULT 0)`;
   })();
   return _init;
 }
@@ -324,6 +327,51 @@ app.get('/api/trending', wrap(async (req, res) => {
   for (const r of rows) for (const m of r.teks.toLowerCase().matchAll(/#(\w+)/g)) cnt[m[1]] = (cnt[m[1]] || 0) + 1;
   const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([tag, n]) => ({ tag, n }));
   res.json({ tags: top });
+}));
+
+/* ---------- DM / inbox ---------- */
+app.get('/api/dm/unread', wrap(async (req, res) => {
+  const s = sql(); const u = await needAuth(req, res); if (!u) return;
+  const [a] = await s`SELECT COUNT(*)::int n FROM messages WHERE to_id=${u.id} AND read_at=0`;
+  res.json({ unread: a.n });
+}));
+
+app.get('/api/dm', wrap(async (req, res) => {
+  const s = sql(); const u = await needAuth(req, res); if (!u) return;
+  const rows = await s`SELECT u.id, u.nama, u.username, u.fakultas, u.prodi, u.warna, u.foto,
+      m.teks AS last_teks, m.created_at AS last_ts, m.from_id,
+      (SELECT COUNT(*)::int FROM messages x WHERE x.from_id=u.id AND x.to_id=${u.id} AND x.read_at=0) AS unread
+    FROM users u JOIN messages m ON m.id = (
+      SELECT id FROM messages WHERE (from_id=${u.id} AND to_id=u.id) OR (from_id=u.id AND to_id=${u.id})
+      ORDER BY id DESC LIMIT 1)
+    ORDER BY m.id DESC`;
+  res.json({ chats: rows.map(r => ({ user: { id: r.id, nama: r.nama, username: r.username, fakultas: r.fakultas, prodi: r.prodi, warna: r.warna || '', foto: r.foto || '' },
+    last: r.last_teks, ts: Number(r.last_ts), dariku: r.from_id === u.id, unread: r.unread })) });
+}));
+
+app.get('/api/dm/:username', wrap(async (req, res) => {
+  const s = sql(); const u = await needAuth(req, res); if (!u) return;
+  const r = await s`SELECT * FROM users WHERE username=${req.params.username}`;
+  if (!r.length) return res.status(404).json({ error: 'tidak ditemukan' });
+  const them = r[0];
+  await s`UPDATE messages SET read_at=${now()} WHERE from_id=${them.id} AND to_id=${u.id} AND read_at=0`;
+  const rows = await s`SELECT * FROM messages WHERE (from_id=${u.id} AND to_id=${them.id}) OR (from_id=${them.id} AND to_id=${u.id})
+    ORDER BY id DESC LIMIT 200`;
+  const msgs = rows.reverse().map(x => ({ id: x.id, teks: x.teks, ts: Number(x.created_at), dariku: x.from_id === u.id }));
+  res.json({ user: await pubUser(s, them, u.id, true), messages: msgs });
+}));
+
+app.post('/api/dm', wrap(async (req, res) => {
+  const s = sql(); const u = await needAuth(req, res); if (!u) return;
+  const un = String((req.body || {}).username || '').toLowerCase();
+  const teks = String((req.body || {}).teks || '').trim();
+  if (!teks || teks.length > 1000) return res.status(400).json({ error: 'Pesan 1-1000 karakter' });
+  const r = await s`SELECT * FROM users WHERE username=${un}`;
+  if (!r.length) return res.status(404).json({ error: 'tidak ditemukan' });
+  if (r[0].id === u.id) return res.status(400).json({ error: 'tidak bisa kirim pesan ke diri sendiri' });
+  if (!rateOk(`dm:${u.id}`, 30)) return res.status(429).json({ error: 'Terlalu cepat' });
+  await s`INSERT INTO messages(from_id,to_id,teks,created_at) VALUES(${u.id},${r[0].id},${teks},${now()})`;
+  res.json({ ok: true });
 }));
 
 module.exports = app;
