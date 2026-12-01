@@ -8,7 +8,7 @@
 <script>try{var t=localStorage.getItem("gt_theme")||"auto";var d=t==="gelap"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"gelap":"terang"}catch(e){document.documentElement.dataset.theme="terang"}</script>
 <style>
 :root{--grn:#0e7a3d;--grn2:#0a5c2e;--ink:#101828;--mut:#667085;--line:#e6e8ec;--bg:#f7f8f7;--card:#fff;--soft:#eef4f0;--top:rgba(255,255,255,.92);--errbg:#fdf0ef;--errline:#f3c1bd;--errtx:#8f1d13;--okbg:#eafaf0;--okline:#bfe8cd;--oktx:#0a5c2e;--danger:#d92d20}
-[data-theme="gelap"]{--grn:#2fbf71;--grn2:#25a35e;--ink:#e8eaed;--mut:#9aa0a6;--line:#2a2e33;--bg:#0f1113;--card:#17191d;--soft:#1d2b22;--top:rgba(15,17,19,.92);--errbg:#3a1d1a;--errline:#6e352e;--errtx:#f2b8b0;--okbg:#14301f;--okline:#235c38;--oktx:#9fe8bb;--danger:#f97066}
+[data-theme="gelap"]{--grn:#2fbf71;--grn2:#25a35e;--ink:#e8eaed;--mut:#9aa0a6;--line:#33373d;--bg:#0c0e10;--card:#1b1e23;--soft:#1d2b22;--top:rgba(12,14,16,.92);--errbg:#3a1d1a;--errline:#6e352e;--errtx:#f2b8b0;--okbg:#14301f;--okline:#235c38;--oktx:#9fe8bb;--danger:#f97066}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--grn);text-decoration:none}
@@ -22,7 +22,7 @@ button{font-family:inherit;cursor:pointer}
 .gear svg{width:23px;height:23px}
 .wrap{max-width:640px;margin:0 auto;padding:14px 12px 96px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none;object-fit:cover}
 .av.sm{width:36px;height:36px;font-size:14px}
 .av.lg{width:64px;height:64px;font-size:25px}
 .post{display:flex;gap:11px}
@@ -87,7 +87,7 @@ const colorOf=u=>COLORS[[...u].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length]
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const ago=ts=>{const d=Date.now()/1000-ts;if(d<60)return"baru saja";if(d<3600)return Math.floor(d/60)+"m";if(d<86400)return Math.floor(d/3600)+"j";if(d<86400*7)return Math.floor(d/86400)+"h";return new Date(ts*1000).toLocaleDateString("id-ID",{day:"numeric",month:"short"})};
 const rich=t=>esc(t).replace(/#(\w+)/g,'<span class="tag">#$1</span>');
-const av=(u,cls)=>`<div class="av ${cls||""}" style="background:${u.warna||colorOf(u.username)}">${esc(u.nama.trim()[0]||"?").toUpperCase()}</div>`;
+const av=(u,cls)=>u.foto?`<img class="av ${cls||""}" src="${u.foto}" alt="">`:`<div class="av ${cls||""}" style="background:${u.warna||colorOf(u.username)}">${esc(u.nama.trim()[0]||"?").toUpperCase()}</div>`;
 async function api(path,opt={}){const r=await fetch("api/"+path,{headers:{"Content-Type":"application/json"},...opt});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Gagal");return j}
 const post=(path,body)=>api(path,{method:"POST",body:JSON.stringify(body||{})});
 
@@ -186,7 +186,7 @@ ${mine?"":`<button class="btn sm ${u.diikuti?"ghost":""}" style="margin-left:aut
 <p style="margin:10px 0 4px">${esc(u.bio||"")}</p>
 <p class="mut" style="margin:2px 0">${esc(u.fakultas||"")} · ${esc(u.prodi||"")}</p>
 <div style="display:flex;gap:20px;margin-top:10px;font-size:14px"><span><b>${u.npost}</b> postingan</span><span><b>${u.ikut}</b> pengikut</span><span><b>${u.mengikuti}</b> mengikuti</span></div>
-${mine?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost sm" onclick="go('#/pengaturan')">⚙ Pengaturan</button><button class="btn ghost sm" onclick="keluar()">Keluar</button></div>`:""}
+${mine?`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" onclick="go('#/pengaturan')">Edit profil</button><button class="btn ghost sm" onclick="go('#/pengaturan')">⚙ Pengaturan</button><button class="btn ghost sm" onclick="keluar()">Keluar</button></div>`:""}
 </div><h4 style="margin:14px 2px 10px">Postingan</h4>`+(j.posts.length?j.posts.map(postCard).join(""):'<div class="card center mut">Belum ada postingan.</div>')}
 catch(e){$("#pd").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 async function toggleFollow(un,btn){try{const j=await post("follow",{username:un});btn.textContent=j.mengikuti?"Mengikuti":"Ikuti";btn.classList.toggle("ghost",j.mengikuti)}catch(e){toast(e.message)}}
@@ -200,6 +200,9 @@ app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/u/${ME.username}">← Pr
 <div class="sect">Akun</div>
 <div class="card"><div id="serr"></div>
 <div class="prow">${av(ME,"lg")}<div><div style="font-weight:800;font-size:17px">${esc(ME.nama)}</div><div class="mut">@${esc(ME.username)} · NIM ${esc(ME.nim||"")}</div></div></div>
+<label>Foto profil</label>
+<div class="prow">${av(ME,"lg")}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" onclick="document.querySelector('#s_foto').click()">📷 Ganti foto</button>${ME.foto?`<button class="btn ghost sm" onclick="hapusFoto()">Hapus foto</button>`:""}</div></div>
+<input id="s_foto" type="file" accept="image/*" class="hidden" onchange="pilihFoto(this)">
 <label>Nama lengkap</label><input id="s_nama" value="${esc(ME.nama)}">
 <label>Fakultas</label><select id="s_fak">${FAKS.map(f=>`<option ${f===ME.fakultas?"selected":""}>${f}</option>`).join("")}</select>
 <label>Program studi</label><input id="s_prodi" value="${esc(ME.prodi||"")}">
@@ -230,6 +233,10 @@ app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/u/${ME.username}">← Pr
 <button class="btn danger" style="width:100%" onclick="keluar()">Keluar</button>
 </div>`+navbar("profil")}
 function pickWarna(c,el){setWarna=c;document.querySelectorAll(".sw").forEach(x=>x.classList.remove("on"));el.classList.add("on")}
+function pilihFoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const img=new Image();const url=URL.createObjectURL(f);
+img.onload=async()=>{try{const cv=document.createElement("canvas");cv.width=cv.height=256;const cx=cv.getContext("2d");const s=Math.min(img.width,img.height);cx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);const data=cv.toDataURL("image/jpeg",0.85);const j=await post("profil",{foto:data});ME=j.user;toast("Foto profil diganti");viewSettings()}catch(e){toast(e.message)}finally{URL.revokeObjectURL(url)}};
+img.onerror=()=>{toast("Foto tidak bisa dibaca");URL.revokeObjectURL(url)};img.src=url}
+async function hapusFoto(){try{const j=await post("profil",{foto:""});ME=j.user;toast("Foto profil dihapus");viewSettings()}catch(e){toast(e.message)}}
 async function simpanProfil(){try{const j=await post("profil",{nama:$("#s_nama").value,fakultas:$("#s_fak").value,prodi:$("#s_prodi").value,bio:$("#s_bio").value,warna:setWarna});ME=j.user;toast("Profil tersimpan");viewSettings()}catch(e){$("#serr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 async function gantiPassword(){const b=$("#p_baru").value,u=$("#p_ulang").value;
 if(b!==u){$("#perr").innerHTML=`<div class="err">Password baru dan ulangannya tidak sama</div>`;return}
