@@ -270,6 +270,19 @@ app.post('/api/password', wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
+app.post('/api/hapus-akun', wrap(async (req, res) => {
+  const s = sql(); const u = await needAuth(req, res); if (!u) return;
+  const pw = String((req.body || {}).password || '');
+  if (hashPw(pw, u.salt) !== u.pass_hash) return res.status(400).json({ error: 'Password salah' });
+  await s`DELETE FROM likes WHERE user_id=${u.id} OR post_id IN (SELECT id FROM posts WHERE user_id=${u.id})`;
+  await s`DELETE FROM comments WHERE user_id=${u.id} OR post_id IN (SELECT id FROM posts WHERE user_id=${u.id})`;
+  await s`DELETE FROM follows WHERE follower_id=${u.id} OR followee_id=${u.id}`;
+  await s`DELETE FROM posts WHERE user_id=${u.id}`;
+  await s`DELETE FROM users WHERE id=${u.id}`;
+  res.setHeader('Set-Cookie', 'kanca_sesi=; Path=/; Max-Age=0');
+  res.json({ ok: true });
+}));
+
 app.post('/api/bio', wrap(async (req, res) => {
   const s = sql(); const u = await needAuth(req, res); if (!u) return;
   const bio = String((req.body || {}).bio || '').trim().slice(0, 160);

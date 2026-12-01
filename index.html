@@ -221,6 +221,9 @@ app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/u/${ME.username}">← Pr
 <button class="${tm==="gelap"?"on":""}" onclick="setTheme('gelap')">🌙 Gelap</button>
 <button class="${tm==="auto"?"on":""}" onclick="setTheme('auto')">⚙ Sistem</button></div>
 <p class="mut" style="margin:10px 0 0">Mode gelap bikin nyaman di mata pas malam. "Sistem" mengikuti pengaturan HP kamu.</p></div>
+<div class="sect">Zona berbahaya</div>
+<div class="card"><p class="mut" style="margin:0 0 10px">Hapus akun akan menghilangkan profil, semua postingan, komentar, dan like kamu secara permanen. Tidak bisa dibatalkan.</p>
+<button class="btn danger" style="width:100%" onclick="hapusAkun()">Hapus akun saya</button></div>
 <div class="sect">Tentang</div>
 <div class="card"><b>GusTalk</b><p class="mut" style="margin:6px 0 0">Media sosial khusus mahasiswa UIN K.H. Abdurrahman Wahid Pekalongan. Bukan aplikasi resmi kampus — dibuat untuk ruang ngobrol antar mahasiswa.</p>
 <p class="kredit" style="margin-top:12px">Dibuat oleh: Didi Purnomo, Mahasiswa Informatika,<br>UIN K.H. Abdurrahman Wahid Pekalongan</p></div>
@@ -231,6 +234,9 @@ async function simpanProfil(){try{const j=await post("profil",{nama:$("#s_nama")
 async function gantiPassword(){const b=$("#p_baru").value,u=$("#p_ulang").value;
 if(b!==u){$("#perr").innerHTML=`<div class="err">Password baru dan ulangannya tidak sama</div>`;return}
 try{await post("password",{lama:$("#p_lama").value,baru:b});$("#perr").innerHTML=`<div class="okb">Password berhasil diganti</div>`;$("#p_lama").value=$("#p_baru").value=$("#p_ulang").value=""}catch(e){$("#perr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+
+function hapusAkun(){sheet(`<h3 style="margin:2px 0 8px">Hapus akun permanen?</h3><p class="mut">Profil, postingan, komentar, dan like kamu akan hilang selamanya. Masukkan password untuk konfirmasi.</p><div id="herr"></div><label>Password kamu</label><input id="h_pw" type="password" autocomplete="current-password"><div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" style="flex:1" onclick="closeSheet()">Batal</button><button class="btn danger" style="flex:1" onclick="doHapusAkun()">Hapus permanen</button></div>`);$("#h_pw").focus()}
+async function doHapusAkun(){try{await post("hapus-akun",{password:$("#h_pw").value});closeSheet();ME=null;go("#/masuk");route();toast("Akun berhasil dihapus")}catch(e){$("#herr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 
 async function boot(){try{const j=await api("saya");ME=j.user}catch(e){ME=null}}
 async function route(){applyTheme();if(!ME){const h=location.hash;viewAuth(h==="#/daftar"?"daftar":"masuk");return}
