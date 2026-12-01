@@ -49,11 +49,11 @@ textarea:focus,input:focus,select:focus{outline:2px solid rgba(14,122,61,.35);bo
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 .chip{background:var(--soft);color:var(--grn);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
 .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20}
-.navin{max-width:640px;margin:0 auto;display:flex;justify-content:space-around;padding:6px 0 10px}
+.navin{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
 .nav button{background:none;border:0;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px}
 .nav button.on{color:var(--grn);font-weight:700}
 .nav svg{width:23px;height:23px}
-.nav button.fab{width:46px;height:46px;flex:none;border-radius:50%;background:var(--grn);color:#fff;font-size:25px;border:0;box-shadow:0 2px 8px rgba(14,122,61,.35);margin:0;padding:0;line-height:1;justify-content:center;align-self:center}
+.nav button.fab{width:46px;height:46px;flex:none;border-radius:50%;background:var(--grn);color:#fff;font-size:25px;border:0;box-shadow:0 2px 8px rgba(14,122,61,.35);margin:0;padding:0;line-height:1;justify-content:center;align-self:center;justify-self:center}
 .icwrap{position:relative;display:flex}
 .bdg{position:absolute;top:-5px;right:-9px;background:#e0245e;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px;line-height:1.5}
 .bub{max-width:78%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
