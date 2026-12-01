@@ -37,6 +37,7 @@ function init() {
       created_at BIGINT NOT NULL)`;
     await s`CREATE TABLE IF NOT EXISTS follows(follower_id INTEGER NOT NULL,
       followee_id INTEGER NOT NULL, PRIMARY KEY(follower_id, followee_id))`;
+    await s`ALTER TABLE users ADD COLUMN IF NOT EXISTS warna TEXT DEFAULT ''`;
   })();
   return _init;
 }
@@ -66,7 +67,7 @@ const setCookie = (res, tok) => res.setHeader('Set-Cookie',
   `kanca_sesi=${tok}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax`);
 
 async function pubUser(s, r, meId, withCounts) {
-  const u = { id: r.id, nama: r.nama, username: r.username, fakultas: r.fakultas, prodi: r.prodi, bio: r.bio || '' };
+  const u = { id: r.id, nama: r.nama, username: r.username, fakultas: r.fakultas, prodi: r.prodi, bio: r.bio || '', warna: r.warna || '' };
   if (withCounts) {
     const [a] = await s`SELECT COUNT(*)::int n FROM follows WHERE followee_id=${r.id}`;
     const [b] = await s`SELECT COUNT(*)::int n FROM follows WHERE follower_id=${r.id}`;
@@ -86,9 +87,9 @@ async function pubPost(s, r, meId) {
   if (meId) { const d = await s`SELECT 1 x FROM likes WHERE user_id=${meId} AND post_id=${r.id}`; liked = d.length > 0; }
   return { id: r.id, teks: r.teks, ts: Number(r.created_at), likes: a.n, komentar: b.n, liked,
     milikku: !!meId && r.user_id === meId,
-    user: { id: r.user_id, nama: r.nama, username: r.username, fakultas: r.fakultas, prodi: r.prodi } };
+    user: { id: r.user_id, nama: r.nama, username: r.username, fakultas: r.fakultas, prodi: r.prodi, warna: r.warna || '' } };
 }
-const POSTQ = `SELECT p.*, u.nama, u.username, u.fakultas, u.prodi FROM posts p JOIN users u ON u.id=p.user_id`;
+const POSTQ = `SELECT p.*, u.nama, u.username, u.fakultas, u.prodi, u.warna FROM posts p JOIN users u ON u.id=p.user_id`;
 
 const RL = {};
 function rateOk(key, limit, windowSec = 60) {
@@ -147,18 +148,20 @@ app.post('/api/keluar', (req, res) => {
 
 app.get('/api/saya', wrap(async (req, res) => {
   const s = sql(); const u = await needAuth(req, res); if (!u) return;
-  res.json({ user: await pubUser(s, u, u.id, true) });
+  const out = await pubUser(s, u, u.id, true);
+  out.nim = u.nim;
+  res.json({ user: out });
 }));
 
 app.get('/api/feed', wrap(async (req, res) => {
   const s = sql(); const u = await needAuth(req, res); if (!u) return;
   let rows;
   if (req.query.tab === 'mengikuti') {
-    rows = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi FROM posts p JOIN users u ON u.id=p.user_id
+    rows = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi, u.warna FROM posts p JOIN users u ON u.id=p.user_id
       WHERE p.user_id=${u.id} OR p.user_id IN (SELECT followee_id FROM follows WHERE follower_id=${u.id})
       ORDER BY p.id DESC LIMIT 100`;
   } else {
-    rows = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi FROM posts p JOIN users u ON u.id=p.user_id
+    rows = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi, u.warna FROM posts p JOIN users u ON u.id=p.user_id
       ORDER BY p.id DESC LIMIT 100`;
   }
   const out = [];
@@ -173,13 +176,13 @@ app.post('/api/post', wrap(async (req, res) => {
   if (teks.length > 500) return res.status(400).json({ error: 'Maksimal 500 karakter' });
   if (!rateOk(`post:${u.id}`, 10)) return res.status(429).json({ error: 'Terlalu cepat, pelan-pelan ya' });
   const rows = await s`INSERT INTO posts(user_id,teks,created_at) VALUES(${u.id},${teks},${now()}) RETURNING id`;
-  const r = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi FROM posts p JOIN users u ON u.id=p.user_id WHERE p.id=${rows[0].id}`;
+  const r = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi, u.warna FROM posts p JOIN users u ON u.id=p.user_id WHERE p.id=${rows[0].id}`;
   res.json({ post: await pubPost(s, r[0], u.id) });
 }));
 
 app.get('/api/post/:id', wrap(async (req, res) => {
   const s = sql(); const u = await needAuth(req, res); if (!u) return;
-  const r = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi FROM posts p JOIN users u ON u.id=p.user_id WHERE p.id=${Number(req.params.id)}`;
+  const r = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi, u.warna FROM posts p JOIN users u ON u.id=p.user_id WHERE p.id=${Number(req.params.id)}`;
   if (!r.length) return res.status(404).json({ error: 'tidak ditemukan' });
   const out = await pubPost(s, r[0], u.id);
   const coms = await s`SELECT cm.*, u.nama, u.username FROM comments cm JOIN users u ON u.id=cm.user_id
@@ -240,6 +243,33 @@ app.post('/api/follow', wrap(async (req, res) => {
   res.json({ mengikuti: fol });
 }));
 
+app.post('/api/profil', wrap(async (req, res) => {
+  const s = sql(); const u = await needAuth(req, res); if (!u) return;
+  const d = req.body || {};
+  const nama = String(d.nama ?? u.nama).trim();
+  const fakultas = String(d.fakultas ?? u.fakultas ?? '').trim().slice(0, 80);
+  const prodi = String(d.prodi ?? u.prodi ?? '').trim().slice(0, 60);
+  const bio = String(d.bio ?? u.bio ?? '').trim().slice(0, 160);
+  const warna = /^#[0-9a-fA-F]{6}$/.test(String(d.warna || '')) ? String(d.warna) : (u.warna || '');
+  if (nama.length < 3) return res.status(400).json({ error: 'Nama terlalu pendek' });
+  await s`UPDATE users SET nama=${nama}, fakultas=${fakultas}, prodi=${prodi}, bio=${bio}, warna=${warna} WHERE id=${u.id}`;
+  const rows = await s`SELECT * FROM users WHERE id=${u.id}`;
+  const out = await pubUser(s, rows[0], u.id, true);
+  out.nim = rows[0].nim;
+  res.json({ user: out });
+}));
+
+app.post('/api/password', wrap(async (req, res) => {
+  const s = sql(); const u = await needAuth(req, res); if (!u) return;
+  const d = req.body || {};
+  const lama = String(d.lama || ''), baru = String(d.baru || '');
+  if (hashPw(lama, u.salt) !== u.pass_hash) return res.status(400).json({ error: 'Password lama salah' });
+  if (baru.length < 6) return res.status(400).json({ error: 'Password baru minimal 6 karakter' });
+  const salt = crypto.randomBytes(16).toString('hex');
+  await s`UPDATE users SET pass_hash=${hashPw(baru, salt)}, salt=${salt} WHERE id=${u.id}`;
+  res.json({ ok: true });
+}));
+
 app.post('/api/bio', wrap(async (req, res) => {
   const s = sql(); const u = await needAuth(req, res); if (!u) return;
   const bio = String((req.body || {}).bio || '').trim().slice(0, 160);
@@ -251,7 +281,7 @@ app.get('/api/user/:username', wrap(async (req, res) => {
   const s = sql(); const u = await needAuth(req, res); if (!u) return;
   const r = await s`SELECT * FROM users WHERE username=${req.params.username}`;
   if (!r.length) return res.status(404).json({ error: 'tidak ditemukan' });
-  const rows = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi FROM posts p JOIN users u ON u.id=p.user_id
+  const rows = await s`SELECT p.*, u.nama, u.username, u.fakultas, u.prodi, u.warna FROM posts p JOIN users u ON u.id=p.user_id
     WHERE p.user_id=${r[0].id} ORDER BY p.id DESC LIMIT 100`;
   const out = [];
   for (const x of rows) out.push(await pubPost(s, x, u.id));

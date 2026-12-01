@@ -5,21 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GusTalk — Media Sosial Mahasiswa UIN Gus Dur</title>
 <meta name="description" content="GusTalk: ruang ngobrol mahasiswa UIN K.H. Abdurrahman Wahid Pekalongan.">
+<script>try{var t=localStorage.getItem("gt_theme")||"auto";var d=t==="gelap"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"gelap":"terang"}catch(e){document.documentElement.dataset.theme="terang"}</script>
 <style>
-:root{--grn:#0e7a3d;--grn2:#0a5c2e;--gold:#ffb400;--ink:#101828;--mut:#667085;--line:#e6e8ec;--bg:#f7f8f7;--card:#fff}
+:root{--grn:#0e7a3d;--grn2:#0a5c2e;--ink:#101828;--mut:#667085;--line:#e6e8ec;--bg:#f7f8f7;--card:#fff;--soft:#eef4f0;--top:rgba(255,255,255,.92);--errbg:#fdf0ef;--errline:#f3c1bd;--errtx:#8f1d13;--okbg:#eafaf0;--okline:#bfe8cd;--oktx:#0a5c2e;--danger:#d92d20}
+[data-theme="gelap"]{--grn:#2fbf71;--grn2:#25a35e;--ink:#e8eaed;--mut:#9aa0a6;--line:#2a2e33;--bg:#0f1113;--card:#17191d;--soft:#1d2b22;--top:rgba(15,17,19,.92);--errbg:#3a1d1a;--errline:#6e352e;--errtx:#f2b8b0;--okbg:#14301f;--okline:#235c38;--oktx:#9fe8bb;--danger:#f97066}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--grn);text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:var(--top);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topin{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:var(--ink)}
 .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--grn),#12a150);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;box-shadow:0 2px 8px rgba(14,122,61,.35)}
 .logo small{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.gear{margin-left:auto;background:none;border:0;color:var(--mut);padding:6px;display:flex}
+.gear svg{width:23px;height:23px}
 .wrap{max-width:640px;margin:0 auto;padding:14px 12px 96px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
 .av.sm{width:36px;height:36px;font-size:14px}
+.av.lg{width:64px;height:64px;font-size:25px}
 .post{display:flex;gap:11px}
 .pmain{flex:1;min-width:0}
 .phead{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
@@ -31,33 +36,43 @@ button{font-family:inherit;cursor:pointer}
 .pact{display:flex;gap:22px;color:var(--mut);font-size:13.5px}
 .pact button{background:none;border:0;color:inherit;font-size:13.5px;display:flex;gap:5px;align-items:center;padding:2px 0}
 .pact button.on{color:#e0245e;font-weight:700}
-textarea,input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea,input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;background:var(--card);color:var(--ink)}
 textarea:focus,input:focus,select:focus{outline:2px solid rgba(14,122,61,.35);border-color:var(--grn)}
 .btn{background:var(--grn);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px}
 .btn:hover{background:var(--grn2)}
-.btn.ghost{background:#eef4f0;color:var(--grn)}
+.btn.ghost{background:var(--soft);color:var(--grn)}
+.btn.danger{background:var(--danger);color:#fff}
 .btn.sm{padding:7px 16px;font-size:13.5px}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px;font-weight:700;font-size:14.5px;color:var(--mut)}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px;font-weight:700;font-size:14.5px;color:var(--mut)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.chip{background:#eef4f0;color:var(--grn);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:20}
+.chip{background:var(--soft);color:var(--grn);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20}
 .navin{max-width:640px;margin:0 auto;display:flex;justify-content:space-around;padding:6px 0 10px}
 .nav button{background:none;border:0;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px}
 .nav button.on{color:var(--grn);font-weight:700}
 .nav svg{width:23px;height:23px}
 .fab{width:46px;height:46px;border-radius:50%;background:var(--grn);color:#fff;font-size:24px;border:0;box-shadow:0 4px 14px rgba(14,122,61,.4);margin-top:-16px}
-.err{background:#fdf0ef;border:1px solid #f3c1bd;color:#8f1d13;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
-.okb{background:#eafaf0;border:1px solid #bfe8cd;color:#0a5c2e;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.err{background:var(--errbg);border:1px solid var(--errline);color:var(--errtx);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.okb{background:var(--okbg);border:1px solid var(--okline);color:var(--oktx);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .mut{color:var(--mut);font-size:13.5px}
 .center{text-align:center}
 .hidden{display:none}
 label{font-size:13.5px;font-weight:600;display:block;margin:10px 0 5px}
 .modal{position:fixed;inset:0;background:rgba(10,20,14,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.modal .box{background:#fff;width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px 16px 26px;max-height:88vh;overflow:auto}
+.modal .box{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px 16px 26px;max-height:88vh;overflow:auto}
 .kredit{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 4px;line-height:1.6}
 .prow{display:flex;gap:11px;align-items:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:88vw;text-align:center}
+.sect{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--mut);margin:18px 2px 8px;text-transform:uppercase}
+.swrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.sw.on{border-color:var(--ink)}
+.sw.auto{background:var(--soft);color:var(--grn);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;padding:10px;font-weight:700;font-size:14px}
+.seg button.on{border-color:var(--grn);color:var(--grn);background:var(--soft)}
 </style>
 </head>
 <body>
@@ -67,15 +82,28 @@ const $=s=>document.querySelector(s);
 const app=$("#app");
 let ME=null, TAB="semua";
 const COLORS=["#0e7a3d","#7c3aed","#b45309","#0e7490","#be185d","#1d4ed8","#a16207","#0f766e"];
+const FAKS=["Fakultas Sains dan Teknologi","Fakultas Ilmu Tarbiyah dan Keguruan","Fakultas Ekonomi dan Bisnis Islam","Fakultas Syariah","Fakultas Ushuluddin, Adab dan Dakwah","Pascasarjana"];
 const colorOf=u=>COLORS[[...u].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const ago=ts=>{const d=Date.now()/1000-ts;if(d<60)return"baru saja";if(d<3600)return Math.floor(d/60)+"m";if(d<86400)return Math.floor(d/3600)+"j";if(d<86400*7)return Math.floor(d/86400)+"h";return new Date(ts*1000).toLocaleDateString("id-ID",{day:"numeric",month:"short"})};
 const rich=t=>esc(t).replace(/#(\w+)/g,'<span class="tag">#$1</span>');
-const av=(u,sm)=>`<div class="av ${sm?"sm":""}" style="background:${colorOf(u.username)}">${esc(u.nama.trim()[0]||"?").toUpperCase()}</div>`;
+const av=(u,cls)=>`<div class="av ${cls||""}" style="background:${u.warna||colorOf(u.username)}">${esc(u.nama.trim()[0]||"?").toUpperCase()}</div>`;
 async function api(path,opt={}){const r=await fetch("api/"+path,{headers:{"Content-Type":"application/json"},...opt});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Gagal");return j}
 const post=(path,body)=>api(path,{method:"POST",body:JSON.stringify(body||{})});
 
-function topbar(){return `<div class="top"><div class="topin"><div class="logo"><div class="mark">G</div><div>GusTalk<small>Mahasiswa UIN Gus Dur Pekalongan</small></div></div></div></div>`}
+/* ---------- tema ---------- */
+function themeMode(){return localStorage.getItem("gt_theme")||"auto"}
+function applyTheme(){const t=themeMode();const d=t==="gelap"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"gelap":"terang"}
+function setTheme(t){localStorage.setItem("gt_theme",t);applyTheme();if(location.hash==="#/pengaturan")viewSettings()}
+
+/* ---------- komponen ---------- */
+function sheet(html){closeSheet();const m=document.createElement("div");m.className="modal";m.id="sheet";m.innerHTML=`<div class="box">${html}</div>`;m.addEventListener("click",e=>{if(e.target===m)closeSheet()});document.body.appendChild(m)}
+function closeSheet(){document.querySelectorAll(".modal").forEach(x=>x.remove())}
+function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function confirmBox(msg,okLabel){return new Promise(res=>{sheet(`<h3 style="margin:2px 0 8px">Yakin?</h3><p class="mut">${esc(msg)}</p><div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" style="flex:1" id="cb_no">Batal</button><button class="btn danger" style="flex:1" id="cb_ok">${esc(okLabel||"Ya, lanjut")}</button></div>`);$("#cb_no").onclick=()=>{closeSheet();res(false)};$("#cb_ok").onclick=()=>{closeSheet();res(true)}})}
+
+function topbar(){const gear=ME?`<button class="gear" onclick="go('#/pengaturan')" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>`:"";
+return `<div class="top"><div class="topin"><div class="logo"><div class="mark">G</div><div>GusTalk<small>Mahasiswa UIN Gus Dur Pekalongan</small></div></div>${gear}</div></div>`}
 function navbar(act){const ic=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 return `<div class="nav"><div class="navin">
 <button class="${act==="feed"?"on":""}" onclick="go('#/')">${ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>')}Beranda</button>
@@ -92,8 +120,8 @@ function postCard(p){return `<div class="card"><div class="post">${av(p.user)}
 <button onclick="go('#/post/${p.id}')">💬 ${p.komentar||""}</button>
 ${p.milikku?`<button onclick="hapusPost(${p.id})">🗑 Hapus</button>`:""}
 </div></div></div></div>`}
-async function toggleLike(id,btn){try{const j=await post("like",{post_id:id});btn.classList.toggle("on",j.liked);btn.innerHTML="♥ "+(j.likes||"")}catch(e){alert(e.message)}}
-async function hapusPost(id){if(!confirm("Hapus postingan ini?"))return;try{await api("post/"+id,{method:"DELETE"});route()}catch(e){alert(e.message)}}
+async function toggleLike(id,btn){try{const j=await post("like",{post_id:id});btn.classList.toggle("on",j.liked);btn.innerHTML="♥ "+(j.likes||"")}catch(e){toast(e.message)}}
+async function hapusPost(id){if(!await confirmBox("Postingan ini akan dihapus permanen.","Hapus"))return;try{await api("post/"+id,{method:"DELETE"});toast("Postingan dihapus");route()}catch(e){toast(e.message)}}
 
 function viewAuth(mode){app.innerHTML=topbar()+`<div class="wrap"><div class="card" style="margin-top:18px">
 <h2 style="margin:4px 0 4px">${mode==="daftar"?"Daftar GusTalk":"Masuk GusTalk"}</h2>
@@ -103,10 +131,7 @@ ${mode==="daftar"?`
 <label>Nama lengkap</label><input id="f_nama" placeholder="Nama sesuai KTM">
 <label>NIM</label><input id="f_nim" inputmode="numeric" placeholder="Contoh: 60324067">
 <label>Username</label><input id="f_user" placeholder="huruf kecil, tanpa spasi">
-<label>Fakultas</label><select id="f_fak">
-<option>Fakultas Sains dan Teknologi</option><option>Fakultas Ilmu Tarbiyah dan Keguruan</option>
-<option>Fakultas Ekonomi dan Bisnis Islam</option><option>Fakultas Syariah</option>
-<option>Fakultas Ushuluddin, Adab dan Dakwah</option><option>Pascasarjana</option></select>
+<label>Fakultas</label><select id="f_fak">${FAKS.map(f=>`<option>${f}</option>`).join("")}</select>
 <label>Program studi</label><input id="f_prodi" placeholder="Contoh: Informatika">
 <label>Password</label><input id="f_pw" type="password" placeholder="Minimal 6 karakter">
 <button class="btn" style="width:100%;margin-top:16px" onclick="doDaftar()">Daftar</button>
@@ -129,23 +154,22 @@ async function viewFeed(){app.innerHTML=topbar()+`<div class="wrap">
 <div class="tabs"><button class="${TAB==="semua"?"on":""}" onclick="setTab('semua')">Semua</button><button class="${TAB==="mengikuti"?"on":""}" onclick="setTab('mengikuti')">Mengikuti</button></div>
 <div id="feed"><p class="mut center">Memuat…</p></div></div>`+navbar("feed");
 $("#cmp").addEventListener("input",e=>$("#cnt").textContent=500-e.target.value.length);
+$("#cmp").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,160)+"px"});
 try{const t=await api("trending");if(t.tags.length)$("#trend").innerHTML=`<div class="chips">${t.tags.map(x=>`<span class="chip">#${esc(x.tag)} · ${x.n}</span>`).join("")}</div>`}catch(e){}
 try{const j=await api("feed?tab="+TAB);$("#feed").innerHTML=j.posts.length?j.posts.map(postCard).join(""):`<div class="card center mut">Belum ada postingan. Jadi yang pertama!</div>`}catch(e){$("#feed").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 function setTab(t){TAB=t;viewFeed()}
-async function kirimPost(){const t=$("#cmp").value.trim();if(!t)return;try{await post("post",{teks:t});viewFeed()}catch(e){alert(e.message)}}
-function openCompose(){const m=document.createElement("div");m.className="modal";m.id="cm";
-m.innerHTML=`<div class="box"><h3 style="margin:2px 0 10px">Postingan baru</h3><textarea id="cm_t" rows="5" placeholder="Tulis sesuatu… pakai #hashtag biar trending"></textarea>
-<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" style="flex:1" onclick="document.querySelector('#cm').remove()">Batal</button><button class="btn" style="flex:1" onclick="kirimCompose()">Posting</button></div></div>`;
-document.body.appendChild(m);$("#cm_t").focus()}
-async function kirimCompose(){const t=$("#cm_t").value.trim();if(!t)return;try{await post("post",{teks:t});document.querySelector("#cm").remove();route()}catch(e){alert(e.message)}}
+async function kirimPost(){const t=$("#cmp").value.trim();if(!t)return;try{await post("post",{teks:t});viewFeed()}catch(e){toast(e.message)}}
+function openCompose(){sheet(`<h3 style="margin:2px 0 10px">Postingan baru</h3><textarea id="cm_t" rows="5" maxlength="500" placeholder="Tulis sesuatu… pakai #hashtag biar trending"></textarea>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" style="flex:1" onclick="closeSheet()">Batal</button><button class="btn" style="flex:1" onclick="kirimCompose()">Posting</button></div>`);$("#cm_t").focus()}
+async function kirimCompose(){const t=$("#cm_t").value.trim();if(!t)return;try{await post("post",{teks:t});closeSheet();toast("Postingan terkirim");route()}catch(e){toast(e.message)}}
 
 async function viewPost(id){app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/">← Kembali</a></p><div id="pd"><p class="mut center">Memuat…</p></div></div>`+navbar("feed");
 try{const j=await api("post/"+id);const p=j.post;
 $("#pd").innerHTML=postCard(p)+`<div class="card"><h4 style="margin:2px 0 10px">Komentar</h4>
-<div id="clist">${p.comments.length?p.comments.map(cm=>`<div class="post" style="margin-bottom:12px">${av(cm.user,true)}<div class="pmain"><div class="phead"><span class="pname" style="font-size:14px">${esc(cm.user.nama)}</span><span class="puser">@${esc(cm.user.username)}</span><span class="ptime">${ago(cm.ts)}</span></div><div class="pteks" style="font-size:14.5px">${rich(cm.teks)}</div></div></div>`).join(""):'<p class="mut">Belum ada komentar.</p>'}</div>
+<div id="clist">${p.comments.length?p.comments.map(cm=>`<div class="post" style="margin-bottom:12px">${av(cm.user,"sm")}<div class="pmain"><div class="phead"><span class="pname" style="font-size:14px">${esc(cm.user.nama)}</span><span class="puser">@${esc(cm.user.username)}</span><span class="ptime">${ago(cm.ts)}</span></div><div class="pteks" style="font-size:14.5px">${rich(cm.teks)}</div></div></div>`).join(""):'<p class="mut">Belum ada komentar.</p>'}</div>
 <div style="display:flex;gap:8px;margin-top:6px"><input id="cin" placeholder="Tulis komentar…" maxlength="300"><button class="btn sm" onclick="kirimKomentar(${p.id})">Kirim</button></div></div>`}
 catch(e){$("#pd").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
-async function kirimKomentar(id){const t=$("#cin").value.trim();if(!t)return;try{await post("komentar",{post_id:id,teks:t});viewPost(id)}catch(e){alert(e.message)}}
+async function kirimKomentar(id){const t=$("#cin").value.trim();if(!t)return;try{await post("komentar",{post_id:id,teks:t});viewPost(id)}catch(e){toast(e.message)}}
 
 async function viewCari(){app.innerHTML=topbar()+`<div class="wrap">
 <input id="q" placeholder="Cari teman mahasiswa…" oninput="cariUser(this.value)">
@@ -155,29 +179,70 @@ $("#cres").innerHTML=j.users.length?j.users.map(u=>`<div class="card"><div class
 
 async function viewUser(un){app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/">← Kembali</a></p><div id="pd"><p class="mut center">Memuat…</p></div></div>`+navbar(un===ME.username?"profil":"feed");
 try{const j=await api("user/"+un);const u=j.user;const mine=u.id===ME.id;
-$("#pd").innerHTML=`<div class="card"><div class="prow">${av(u)}<div>
+$("#pd").innerHTML=`<div class="card"><div class="prow">${av(u,"lg")}<div>
 <div style="font-size:19px;font-weight:800">${esc(u.nama)}</div><div class="mut">@${esc(u.username)}</div></div>
 ${mine?"":`<button class="btn sm ${u.diikuti?"ghost":""}" style="margin-left:auto" onclick="toggleFollow('${u.username}',this)">${u.diikuti?"Mengikuti":"Ikuti"}</button>`}
 </div>
 <p style="margin:10px 0 4px">${esc(u.bio||"")}</p>
 <p class="mut" style="margin:2px 0">${esc(u.fakultas||"")} · ${esc(u.prodi||"")}</p>
 <div style="display:flex;gap:20px;margin-top:10px;font-size:14px"><span><b>${u.npost}</b> postingan</span><span><b>${u.ikut}</b> pengikut</span><span><b>${u.mengikuti}</b> mengikuti</span></div>
-${mine?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost sm" onclick="editBio()">Ubah bio</button><button class="btn ghost sm" onclick="keluar()">Keluar</button></div>`:""}
+${mine?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost sm" onclick="go('#/pengaturan')">⚙ Pengaturan</button><button class="btn ghost sm" onclick="keluar()">Keluar</button></div>`:""}
 </div><h4 style="margin:14px 2px 10px">Postingan</h4>`+(j.posts.length?j.posts.map(postCard).join(""):'<div class="card center mut">Belum ada postingan.</div>')}
 catch(e){$("#pd").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
-async function toggleFollow(un,btn){try{const j=await post("follow",{username:un});btn.textContent=j.mengikuti?"Mengikuti":"Ikuti";btn.classList.toggle("ghost",j.mengikuti)}catch(e){alert(e.message)}}
-async function editBio(){const b=prompt("Bio baru (maks 160 karakter):",ME.bio||"");if(b===null)return;try{await post("bio",{bio:b});await boot();route()}catch(e){alert(e.message)}}
-async function keluar(){await post("keluar");ME=null;go("#/masuk");route()}
+async function toggleFollow(un,btn){try{const j=await post("follow",{username:un});btn.textContent=j.mengikuti?"Mengikuti":"Ikuti";btn.classList.toggle("ghost",j.mengikuti)}catch(e){toast(e.message)}}
+async function keluar(){if(!await confirmBox("Keluar dari GusTalk di perangkat ini?","Keluar"))return;await post("keluar");ME=null;go("#/masuk");route()}
+
+/* ---------- pengaturan ---------- */
+let setWarna="";
+function viewSettings(){setWarna=ME.warna||"";const tm=themeMode();
+app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/u/${ME.username}">← Profil</a></p>
+<h2 style="margin:2px 0 4px">Pengaturan</h2>
+<div class="sect">Akun</div>
+<div class="card"><div id="serr"></div>
+<div class="prow">${av(ME,"lg")}<div><div style="font-weight:800;font-size:17px">${esc(ME.nama)}</div><div class="mut">@${esc(ME.username)} · NIM ${esc(ME.nim||"")}</div></div></div>
+<label>Nama lengkap</label><input id="s_nama" value="${esc(ME.nama)}">
+<label>Fakultas</label><select id="s_fak">${FAKS.map(f=>`<option ${f===ME.fakultas?"selected":""}>${f}</option>`).join("")}</select>
+<label>Program studi</label><input id="s_prodi" value="${esc(ME.prodi||"")}">
+<label>Bio</label><textarea id="s_bio" rows="3" maxlength="160" placeholder="Ceritakan sedikit tentang kamu…">${esc(ME.bio||"")}</textarea>
+<label>Warna avatar</label>
+<div class="swrow"><button class="sw auto ${!setWarna?"on":""}" onclick="pickWarna('',this)">Auto</button>${COLORS.map(c=>`<button class="sw ${setWarna===c?"on":""}" style="background:${c}" onclick="pickWarna('${c}',this)" aria-label="warna"></button>`).join("")}</div>
+<button class="btn" style="width:100%;margin-top:16px" onclick="simpanProfil()">Simpan profil</button></div>
+<div class="sect">Keamanan</div>
+<div class="card"><div id="perr"></div>
+<label>Password lama</label><input id="p_lama" type="password" autocomplete="current-password">
+<label>Password baru</label><input id="p_baru" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
+<label>Ulangi password baru</label><input id="p_ulang" type="password" autocomplete="new-password">
+<button class="btn" style="width:100%;margin-top:16px" onclick="gantiPassword()">Ganti password</button></div>
+<div class="sect">Aplikasi</div>
+<div class="card">
+<label style="margin-top:0">Tema tampilan</label>
+<div class="seg">
+<button class="${tm==="terang"?"on":""}" onclick="setTheme('terang')">☀️ Terang</button>
+<button class="${tm==="gelap"?"on":""}" onclick="setTheme('gelap')">🌙 Gelap</button>
+<button class="${tm==="auto"?"on":""}" onclick="setTheme('auto')">⚙ Sistem</button></div>
+<p class="mut" style="margin:10px 0 0">Mode gelap bikin nyaman di mata pas malam. "Sistem" mengikuti pengaturan HP kamu.</p></div>
+<div class="sect">Tentang</div>
+<div class="card"><b>GusTalk</b><p class="mut" style="margin:6px 0 0">Media sosial khusus mahasiswa UIN K.H. Abdurrahman Wahid Pekalongan. Bukan aplikasi resmi kampus — dibuat untuk ruang ngobrol antar mahasiswa.</p>
+<p class="kredit" style="margin-top:12px">Dibuat oleh: Didi Purnomo, Mahasiswa Informatika,<br>UIN K.H. Abdurrahman Wahid Pekalongan</p></div>
+<button class="btn danger" style="width:100%" onclick="keluar()">Keluar</button>
+</div>`+navbar("profil")}
+function pickWarna(c,el){setWarna=c;document.querySelectorAll(".sw").forEach(x=>x.classList.remove("on"));el.classList.add("on")}
+async function simpanProfil(){try{const j=await post("profil",{nama:$("#s_nama").value,fakultas:$("#s_fak").value,prodi:$("#s_prodi").value,bio:$("#s_bio").value,warna:setWarna});ME=j.user;toast("Profil tersimpan");viewSettings()}catch(e){$("#serr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+async function gantiPassword(){const b=$("#p_baru").value,u=$("#p_ulang").value;
+if(b!==u){$("#perr").innerHTML=`<div class="err">Password baru dan ulangannya tidak sama</div>`;return}
+try{await post("password",{lama:$("#p_lama").value,baru:b});$("#perr").innerHTML=`<div class="okb">Password berhasil diganti</div>`;$("#p_lama").value=$("#p_baru").value=$("#p_ulang").value=""}catch(e){$("#perr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 
 async function boot(){try{const j=await api("saya");ME=j.user}catch(e){ME=null}}
-async function route(){if(!ME){const h=location.hash;viewAuth(h==="#/daftar"?"daftar":"masuk");return}
+async function route(){applyTheme();if(!ME){const h=location.hash;viewAuth(h==="#/daftar"?"daftar":"masuk");return}
 const h=location.hash||"#/";
 if(h==="#/"||h==="#/masuk"||h==="#/daftar")return viewFeed();
 if(h.startsWith("#/post/"))return viewPost(h.slice(7));
 if(h==="#/cari")return viewCari();
+if(h==="#/pengaturan")return viewSettings();
 if(h.startsWith("#/u/"))return viewUser(h.slice(4));
 viewFeed()}
 window.addEventListener("hashchange",route);
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",applyTheme);
 boot().then(route);
 </script>
 </body>
