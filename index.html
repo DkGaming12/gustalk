@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GusTalk — Media Sosial Mahasiswa UIN Gus Dur</title>
+<meta name="description" content="GusTalk: ruang ngobrol mahasiswa UIN K.H. Abdurrahman Wahid Pekalongan.">
+<style>
+:root{--grn:#0e7a3d;--grn2:#0a5c2e;--gold:#ffb400;--ink:#101828;--mut:#667085;--line:#e6e8ec;--bg:#f7f8f7;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--grn);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:var(--ink)}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--grn),#12a150);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;box-shadow:0 2px 8px rgba(14,122,61,.35)}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.wrap{max-width:640px;margin:0 auto;padding:14px 12px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.av.sm{width:36px;height:36px;font-size:14px}
+.post{display:flex;gap:11px}
+.pmain{flex:1;min-width:0}
+.phead{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.pname{font-weight:700;font-size:15px;color:var(--ink)}
+.puser{color:var(--mut);font-size:13.5px}
+.ptime{color:var(--mut);font-size:13px;margin-left:auto}
+.pteks{font-size:15.5px;line-height:1.5;margin:3px 0 8px;white-space:pre-wrap;word-wrap:break-word}
+.tag{color:var(--grn);font-weight:600}
+.pact{display:flex;gap:22px;color:var(--mut);font-size:13.5px}
+.pact button{background:none;border:0;color:inherit;font-size:13.5px;display:flex;gap:5px;align-items:center;padding:2px 0}
+.pact button.on{color:#e0245e;font-weight:700}
+textarea,input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea:focus,input:focus,select:focus{outline:2px solid rgba(14,122,61,.35);border-color:var(--grn)}
+.btn{background:var(--grn);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px}
+.btn:hover{background:var(--grn2)}
+.btn.ghost{background:#eef4f0;color:var(--grn)}
+.btn.sm{padding:7px 16px;font-size:13.5px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px;font-weight:700;font-size:14.5px;color:var(--mut)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:#eef4f0;color:var(--grn);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:20}
+.navin{max-width:640px;margin:0 auto;display:flex;justify-content:space-around;padding:6px 0 10px}
+.nav button{background:none;border:0;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px}
+.nav button.on{color:var(--grn);font-weight:700}
+.nav svg{width:23px;height:23px}
+.fab{width:46px;height:46px;border-radius:50%;background:var(--grn);color:#fff;font-size:24px;border:0;box-shadow:0 4px 14px rgba(14,122,61,.4);margin-top:-16px}
+.err{background:#fdf0ef;border:1px solid #f3c1bd;color:#8f1d13;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.okb{background:#eafaf0;border:1px solid #bfe8cd;color:#0a5c2e;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.mut{color:var(--mut);font-size:13.5px}
+.center{text-align:center}
+.hidden{display:none}
+label{font-size:13.5px;font-weight:600;display:block;margin:10px 0 5px}
+.modal{position:fixed;inset:0;background:rgba(10,20,14,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:#fff;width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px 16px 26px;max-height:88vh;overflow:auto}
+.kredit{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 4px;line-height:1.6}
+.prow{display:flex;gap:11px;align-items:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const app=$("#app");
+let ME=null, TAB="semua";
+const COLORS=["#0e7a3d","#7c3aed","#b45309","#0e7490","#be185d","#1d4ed8","#a16207","#0f766e"];
+const colorOf=u=>COLORS[[...u].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const ago=ts=>{const d=Date.now()/1000-ts;if(d<60)return"baru saja";if(d<3600)return Math.floor(d/60)+"m";if(d<86400)return Math.floor(d/3600)+"j";if(d<86400*7)return Math.floor(d/86400)+"h";return new Date(ts*1000).toLocaleDateString("id-ID",{day:"numeric",month:"short"})};
+const rich=t=>esc(t).replace(/#(\w+)/g,'<span class="tag">#$1</span>');
+const av=(u,sm)=>`<div class="av ${sm?"sm":""}" style="background:${colorOf(u.username)}">${esc(u.nama.trim()[0]||"?").toUpperCase()}</div>`;
+async function api(path,opt={}){const r=await fetch("api/"+path,{headers:{"Content-Type":"application/json"},...opt});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Gagal");return j}
+const post=(path,body)=>api(path,{method:"POST",body:JSON.stringify(body||{})});
+
+function topbar(){return `<div class="top"><div class="topin"><div class="logo"><div class="mark">G</div><div>GusTalk<small>Mahasiswa UIN Gus Dur Pekalongan</small></div></div></div></div>`}
+function navbar(act){const ic=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+return `<div class="nav"><div class="navin">
+<button class="${act==="feed"?"on":""}" onclick="go('#/')">${ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>')}Beranda</button>
+<button class="${act==="cari"?"on":""}" onclick="go('#/cari')">${ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}Cari</button>
+<button class="fab" onclick="openCompose()">+</button>
+<button class="${act==="profil"?"on":""}" onclick="go('#/u/${ME.username}')">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/>')}Profil</button>
+</div></div>`}
+function go(h){location.hash=h}
+function postCard(p){return `<div class="card"><div class="post">${av(p.user)}
+<div class="pmain"><div class="phead"><a class="pname" href="#/u/${p.user.username}">${esc(p.user.nama)}</a><span class="puser">@${esc(p.user.username)}</span><span class="ptime">${ago(p.ts)}</span></div>
+<div class="pteks">${rich(p.teks)}</div>
+<div class="pact">
+<button class="${p.liked?"on":""}" onclick="toggleLike(${p.id},this)">♥ ${p.likes||""}</button>
+<button onclick="go('#/post/${p.id}')">💬 ${p.komentar||""}</button>
+${p.milikku?`<button onclick="hapusPost(${p.id})">🗑 Hapus</button>`:""}
+</div></div></div></div>`}
+async function toggleLike(id,btn){try{const j=await post("like",{post_id:id});btn.classList.toggle("on",j.liked);btn.innerHTML="♥ "+(j.likes||"")}catch(e){alert(e.message)}}
+async function hapusPost(id){if(!confirm("Hapus postingan ini?"))return;try{await api("post/"+id,{method:"DELETE"});route()}catch(e){alert(e.message)}}
+
+function viewAuth(mode){app.innerHTML=topbar()+`<div class="wrap"><div class="card" style="margin-top:18px">
+<h2 style="margin:4px 0 4px">${mode==="daftar"?"Daftar GusTalk":"Masuk GusTalk"}</h2>
+<p class="mut" style="margin:0 0 6px">Khusus mahasiswa UIN K.H. Abdurrahman Wahid Pekalongan.</p>
+<div id="aerr"></div>
+${mode==="daftar"?`
+<label>Nama lengkap</label><input id="f_nama" placeholder="Nama sesuai KTM">
+<label>NIM</label><input id="f_nim" inputmode="numeric" placeholder="Contoh: 60324067">
+<label>Username</label><input id="f_user" placeholder="huruf kecil, tanpa spasi">
+<label>Fakultas</label><select id="f_fak">
+<option>Fakultas Sains dan Teknologi</option><option>Fakultas Ilmu Tarbiyah dan Keguruan</option>
+<option>Fakultas Ekonomi dan Bisnis Islam</option><option>Fakultas Syariah</option>
+<option>Fakultas Ushuluddin, Adab dan Dakwah</option><option>Pascasarjana</option></select>
+<label>Program studi</label><input id="f_prodi" placeholder="Contoh: Informatika">
+<label>Password</label><input id="f_pw" type="password" placeholder="Minimal 6 karakter">
+<button class="btn" style="width:100%;margin-top:16px" onclick="doDaftar()">Daftar</button>
+<p class="center mut">Sudah punya akun? <a href="#/masuk">Masuk</a></p>`
+:`
+<label>Username atau NIM</label><input id="f_ident" placeholder="username / NIM">
+<label>Password</label><input id="f_pw" type="password" placeholder="Password kamu">
+<button class="btn" style="width:100%;margin-top:16px" onclick="doMasuk()">Masuk</button>
+<p class="center mut">Belum punya akun? <a href="#/daftar">Daftar dulu</a></p>`}
+</div><p class="kredit">Dibuat oleh: Didi Purnomo, Mahasiswa Informatika,<br>UIN K.H. Abdurrahman Wahid Pekalongan</p></div>`}
+async function doDaftar(){try{await post("daftar",{nama:$("#f_nama").value,nim:$("#f_nim").value,username:$("#f_user").value,fakultas:$("#f_fak").value,prodi:$("#f_prodi").value,password:$("#f_pw").value});await boot();go("#/")}catch(e){$("#aerr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+async function doMasuk(){try{await post("masuk",{ident:$("#f_ident").value,password:$("#f_pw").value});await boot();go("#/")}catch(e){$("#aerr").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+
+async function viewFeed(){app.innerHTML=topbar()+`<div class="wrap">
+<div class="card"><div class="post">${av(ME)}<div class="pmain">
+<textarea id="cmp" rows="2" placeholder="Apa yang lagi kamu pikirkan, ${esc(ME.nama.split(" ")[0])}?"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="mut" id="cnt">500</span><button class="btn sm" onclick="kirimPost()">Posting</button></div>
+</div></div></div>
+<div id="trend"></div>
+<div class="tabs"><button class="${TAB==="semua"?"on":""}" onclick="setTab('semua')">Semua</button><button class="${TAB==="mengikuti"?"on":""}" onclick="setTab('mengikuti')">Mengikuti</button></div>
+<div id="feed"><p class="mut center">Memuat…</p></div></div>`+navbar("feed");
+$("#cmp").addEventListener("input",e=>$("#cnt").textContent=500-e.target.value.length);
+try{const t=await api("trending");if(t.tags.length)$("#trend").innerHTML=`<div class="chips">${t.tags.map(x=>`<span class="chip">#${esc(x.tag)} · ${x.n}</span>`).join("")}</div>`}catch(e){}
+try{const j=await api("feed?tab="+TAB);$("#feed").innerHTML=j.posts.length?j.posts.map(postCard).join(""):`<div class="card center mut">Belum ada postingan. Jadi yang pertama!</div>`}catch(e){$("#feed").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+function setTab(t){TAB=t;viewFeed()}
+async function kirimPost(){const t=$("#cmp").value.trim();if(!t)return;try{await post("post",{teks:t});viewFeed()}catch(e){alert(e.message)}}
+function openCompose(){const m=document.createElement("div");m.className="modal";m.id="cm";
+m.innerHTML=`<div class="box"><h3 style="margin:2px 0 10px">Postingan baru</h3><textarea id="cm_t" rows="5" placeholder="Tulis sesuatu… pakai #hashtag biar trending"></textarea>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" style="flex:1" onclick="document.querySelector('#cm').remove()">Batal</button><button class="btn" style="flex:1" onclick="kirimCompose()">Posting</button></div></div>`;
+document.body.appendChild(m);$("#cm_t").focus()}
+async function kirimCompose(){const t=$("#cm_t").value.trim();if(!t)return;try{await post("post",{teks:t});document.querySelector("#cm").remove();route()}catch(e){alert(e.message)}}
+
+async function viewPost(id){app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/">← Kembali</a></p><div id="pd"><p class="mut center">Memuat…</p></div></div>`+navbar("feed");
+try{const j=await api("post/"+id);const p=j.post;
+$("#pd").innerHTML=postCard(p)+`<div class="card"><h4 style="margin:2px 0 10px">Komentar</h4>
+<div id="clist">${p.comments.length?p.comments.map(cm=>`<div class="post" style="margin-bottom:12px">${av(cm.user,true)}<div class="pmain"><div class="phead"><span class="pname" style="font-size:14px">${esc(cm.user.nama)}</span><span class="puser">@${esc(cm.user.username)}</span><span class="ptime">${ago(cm.ts)}</span></div><div class="pteks" style="font-size:14.5px">${rich(cm.teks)}</div></div></div>`).join(""):'<p class="mut">Belum ada komentar.</p>'}</div>
+<div style="display:flex;gap:8px;margin-top:6px"><input id="cin" placeholder="Tulis komentar…" maxlength="300"><button class="btn sm" onclick="kirimKomentar(${p.id})">Kirim</button></div></div>`}
+catch(e){$("#pd").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+async function kirimKomentar(id){const t=$("#cin").value.trim();if(!t)return;try{await post("komentar",{post_id:id,teks:t});viewPost(id)}catch(e){alert(e.message)}}
+
+async function viewCari(){app.innerHTML=topbar()+`<div class="wrap">
+<input id="q" placeholder="Cari teman mahasiswa…" oninput="cariUser(this.value)">
+<div id="cres" style="margin-top:12px"><p class="mut center">Ketik nama atau username.</p></div></div>`+navbar("cari");$("#q").focus()}
+let cariT;function cariUser(v){clearTimeout(cariT);cariT=setTimeout(async()=>{if(!v.trim())return;try{const j=await api("cari?q="+encodeURIComponent(v));
+$("#cres").innerHTML=j.users.length?j.users.map(u=>`<div class="card"><div class="prow">${av(u)}<div style="flex:1"><a class="pname" href="#/u/${u.username}">${esc(u.nama)}</a><div class="mut">@${esc(u.username)} · ${esc(u.prodi||u.fakultas||"")}</div></div></div></div>`).join(""):'<p class="mut center">Tidak ditemukan.</p>'}catch(e){}},250)}
+
+async function viewUser(un){app.innerHTML=topbar()+`<div class="wrap"><p><a href="#/">← Kembali</a></p><div id="pd"><p class="mut center">Memuat…</p></div></div>`+navbar(un===ME.username?"profil":"feed");
+try{const j=await api("user/"+un);const u=j.user;const mine=u.id===ME.id;
+$("#pd").innerHTML=`<div class="card"><div class="prow">${av(u)}<div>
+<div style="font-size:19px;font-weight:800">${esc(u.nama)}</div><div class="mut">@${esc(u.username)}</div></div>
+${mine?"":`<button class="btn sm ${u.diikuti?"ghost":""}" style="margin-left:auto" onclick="toggleFollow('${u.username}',this)">${u.diikuti?"Mengikuti":"Ikuti"}</button>`}
+</div>
+<p style="margin:10px 0 4px">${esc(u.bio||"")}</p>
+<p class="mut" style="margin:2px 0">${esc(u.fakultas||"")} · ${esc(u.prodi||"")}</p>
+<div style="display:flex;gap:20px;margin-top:10px;font-size:14px"><span><b>${u.npost}</b> postingan</span><span><b>${u.ikut}</b> pengikut</span><span><b>${u.mengikuti}</b> mengikuti</span></div>
+${mine?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost sm" onclick="editBio()">Ubah bio</button><button class="btn ghost sm" onclick="keluar()">Keluar</button></div>`:""}
+</div><h4 style="margin:14px 2px 10px">Postingan</h4>`+(j.posts.length?j.posts.map(postCard).join(""):'<div class="card center mut">Belum ada postingan.</div>')}
+catch(e){$("#pd").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+async function toggleFollow(un,btn){try{const j=await post("follow",{username:un});btn.textContent=j.mengikuti?"Mengikuti":"Ikuti";btn.classList.toggle("ghost",j.mengikuti)}catch(e){alert(e.message)}}
+async function editBio(){const b=prompt("Bio baru (maks 160 karakter):",ME.bio||"");if(b===null)return;try{await post("bio",{bio:b});await boot();route()}catch(e){alert(e.message)}}
+async function keluar(){await post("keluar");ME=null;go("#/masuk");route()}
+
+async function boot(){try{const j=await api("saya");ME=j.user}catch(e){ME=null}}
+async function route(){if(!ME){const h=location.hash;viewAuth(h==="#/daftar"?"daftar":"masuk");return}
+const h=location.hash||"#/";
+if(h==="#/"||h==="#/masuk"||h==="#/daftar")return viewFeed();
+if(h.startsWith("#/post/"))return viewPost(h.slice(7));
+if(h==="#/cari")return viewCari();
+if(h.startsWith("#/u/"))return viewUser(h.slice(4));
+viewFeed()}
+window.addEventListener("hashchange",route);
+boot().then(route);
+</script>
+</body>
+</html>
